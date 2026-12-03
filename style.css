@@ -137,6 +137,13 @@ h1 {
   letter-spacing: -0.01em;
 }
 
+/* Break Japanese text between phrases, not mid-word (Chrome/Edge 119+) */
+h1,
+.lead,
+.note {
+  word-break: auto-phrase;
+}
+
 .lead {
   margin: 0;
   max-width: 34em;
@@ -517,12 +524,23 @@ kbd {
   .option .option-text {
     font-size: 0.8125rem;
   }
+
+  /* "（¥）" gets its own line on purpose instead of wrapping alone */
+  .option-sub {
+    display: block;
+    font-size: 0.75rem;
+  }
 }
 
 @media (max-width: 380px) {
   .result-foot {
     flex-direction: column;
     align-items: stretch;
+  }
+
+  /* Button right under the result; the status line sits below it */
+  .status {
+    order: 1;
   }
 }
 
